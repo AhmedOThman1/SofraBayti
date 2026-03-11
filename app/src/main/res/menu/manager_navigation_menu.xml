@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_users"
+        android:icon="@drawable/ic_users"
+        android:title="@string/users" />
+
+    <item
+        android:id="@+id/nav_requests"
+        android:icon="@drawable/ic_requests"
+        android:title="@string/requests" />
+
+    <item
+        android:id="@+id/nav_payment"
+        android:icon="@drawable/ic_money"
+        android:title="@string/payment" />
+
+<!--    <item-->
+<!--        android:id="@+id/nav_categories"-->
+<!--        android:icon="@drawable/ic_category"-->
+<!--        android:title="@string/categories" />-->
+
+    <item
+        android:id="@+id/nav_logout"
+        android:icon="@drawable/ic_logout"
+        android:title="@string/logout" />
+
+
+</menu>

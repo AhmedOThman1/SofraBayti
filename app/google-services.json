@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "12562351901",
+    "project_id": "sofra-bayti",
+    "storage_bucket": "sofra-bayti.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:12562351901:android:d4b7e1d8f1e842e5dcc3f4",
+        "android_client_info": {
+          "package_name": "com.sofraBayti"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB2kBgHJdLshjYZSLvj9PTUYl810c5-8dQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

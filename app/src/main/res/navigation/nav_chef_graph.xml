@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_chef_graph.xml"
+    app:startDestination="@id/chefOrdersFragment">
+
+    <fragment
+        android:id="@+id/chefCreateStorefrontFragment"
+        android:name="com.sofraBayti.ui.fragments.chef.storefront.create.ChefCreateStorefrontFragment"
+        android:label="fragment_chef_create_storefront"
+        tools:layout="@layout/fragment_chef_create_storefront" />
+    <fragment
+        android:id="@+id/chefShowMenuItemsFragment"
+        android:name="com.sofraBayti.ui.fragments.common.menu.ShowMenuItemsFragment"
+        android:label="fragment_chef_menu_items"
+        tools:layout="@layout/fragment_chef_menu_items" >
+        <action
+            android:id="@+id/action_chefShowMenuItemsFragment_to_chefAddMenuItemFragment"
+            app:destination="@id/chefAddMenuItemFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/chefAddMenuItemFragment"
+        android:name="com.sofraBayti.ui.fragments.chef.menu.add.ChefAddMenuItemFragment"
+        android:label="fragment_chef_add_menu_item"
+        tools:layout="@layout/fragment_chef_add_menu_item" />
+    <fragment
+        android:id="@+id/oneStorefrontFragment"
+        android:name="com.sofraBayti.ui.fragments.common.oneStore.OneStorefrontFragment"
+        android:label="fragment_one_storefront"
+        tools:layout="@layout/fragment_one_storefront" >
+        <action
+            android:id="@+id/action_oneStorefrontFragment_to_chefCreateStorefrontFragment"
+            app:destination="@id/chefCreateStorefrontFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/chefEditProfileFragment"
+        android:name="com.sofraBayti.ui.fragments.chef.profile.ChefEditProfileFragment"
+        android:label="fragment_chef_edit_profile"
+        tools:layout="@layout/fragment_chef_edit_profile" />
+    <fragment
+        android:id="@+id/chefOrdersFragment"
+        android:name="com.sofraBayti.ui.fragments.common.orders.ShowOrdersFragment"
+        android:label="fragment_chef_orders"
+        tools:layout="@layout/fragment_show_orders" />
+    <fragment
+        android:id="@+id/chefPaymentStatisticsFragment"
+        android:name="com.sofraBayti.ui.fragments.chef.payment.ChefPaymentStatisticsFragment"
+        android:label="fragment_chef_payment"
+        tools:layout="@layout/fragment_chef_payment" />
+    <fragment
+        android:id="@+id/showOneOrderFragment"
+        android:name="com.sofraBayti.ui.fragments.common.orders.one.ShowOneOrderFragment"
+        android:label="fragment_show_one_order"
+        tools:layout="@layout/fragment_show_one_order" />
+</navigation>

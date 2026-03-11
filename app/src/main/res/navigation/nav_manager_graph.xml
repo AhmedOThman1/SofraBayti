@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_manager_graph.xml"
+    app:startDestination="@id/managerUsersFragment">
+
+    <fragment
+        android:id="@+id/managerUsersFragment"
+        android:name="com.sofraBayti.ui.fragments.manager.users.ManagerUsersFragment"
+        android:label="fragment_manager_users"
+        tools:layout="@layout/fragment_manager_users" />
+
+    <fragment
+        android:id="@+id/managerRegistrationRequestsFragment"
+        android:name="com.sofraBayti.ui.fragments.manager.registrationRequests.ManagerRegistrationRequestsFragment"
+        android:label="fragment_manager_registration_requests"
+        tools:layout="@layout/fragment_manager_registration_requests" >
+        <action
+            android:id="@+id/action_managerRegistrationRequestsFragment_to_managerOnePendingRequestFragment"
+            app:destination="@id/managerOnePendingRequestFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/managerOnePendingRequestFragment"
+        android:name="com.sofraBayti.ui.fragments.manager.registrationRequests.ManagerOnePendingRequestFragment"
+        android:label="fragment_manager_one_pending_request"
+        tools:layout="@layout/fragment_manager_one_pending_request" />
+    <fragment
+        android:id="@+id/managerPaymentStatisticsFragment"
+        android:name="com.sofraBayti.ui.fragments.manager.payment.ManagerPaymentStatisticsFragment"
+        android:label="fragment_manager_payment"
+        tools:layout="@layout/fragment_manager_payment" />
+    <!--    <fragment-->
+<!--        android:id="@+id/managerCategoriesFragment"-->
+<!--        android:name="com.sofraBayti.ui.fragments.manager.categories.ManagerCategoriesFragment"-->
+<!--        android:label="fragment_manager_categories"-->
+<!--        tools:layout="@layout/fragment_manager_categories" />-->
+<!--    <fragment-->
+<!--        android:id="@+id/managerPaymentStatisticsFragment"-->
+<!--        android:name="com.sofraBayti.ui.fragments.manager.payment.ManagerPaymentStatisticsFragment"-->
+<!--        android:label="fragment_manager_payment"-->
+<!--        tools:layout="@layout/fragment_manager_payment" />-->
+</navigation>

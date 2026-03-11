@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_client_graph.xml"
+    app:startDestination="@id/clientHomeFragment">
+
+    <fragment
+        android:id="@+id/clientHomeFragment"
+        android:name="com.sofraBayti.ui.fragments.client.home.ClientHomeFragment"
+        android:label="fragment_client_home"
+        tools:layout="@layout/fragment_client_home" >
+        <action
+            android:id="@+id/action_clientHomeFragment_to_oneStorefrontFragment"
+            app:destination="@id/oneStorefrontFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/oneStorefrontFragment"
+        android:name="com.sofraBayti.ui.fragments.common.oneStore.OneStorefrontFragment"
+        android:label="fragment_one_storefront"
+        tools:layout="@layout/fragment_one_storefront" />
+
+    <fragment
+        android:id="@+id/clientShowFavoritesFragment"
+        android:name="com.sofraBayti.ui.fragments.client.fav.ClientShowFavoritesFragment"
+        android:label="fragment_client_favorites"
+        tools:layout="@layout/fragment_client_favorites" />
+    <fragment
+        android:id="@+id/clientEWalletFragment"
+        android:name="com.sofraBayti.ui.fragments.client.wallet.ClientEWalletFragment"
+        android:label="fragment_client_e_wallet"
+        tools:layout="@layout/fragment_client_e_wallet" />
+    <fragment
+        android:id="@+id/clientEditProfileFragment"
+        android:name="com.sofraBayti.ui.fragments.client.profile.ClientEditProfileFragment"
+        android:label="fragment_client_edit_profile"
+        tools:layout="@layout/fragment_client_edit_profile" />
+    <fragment
+        android:id="@+id/showMenuItemsFragment"
+        android:name="com.sofraBayti.ui.fragments.common.menu.ShowMenuItemsFragment"
+        android:label="fragment_chef_menu_items"
+        tools:layout="@layout/fragment_chef_menu_items" />
+    <fragment
+        android:id="@+id/clientCartFragment"
+        android:name="com.sofraBayti.ui.fragments.client.cart.ClientCartFragment"
+        android:label="fragment_client_cart"
+        tools:layout="@layout/fragment_client_cart" />
+    <fragment
+        android:id="@+id/showOrdersFragment"
+        android:name="com.sofraBayti.ui.fragments.common.orders.ShowOrdersFragment"
+        android:label="fragment_show_orders"
+        tools:layout="@layout/fragment_show_orders" />
+    <fragment
+        android:id="@+id/showOneOrderFragment"
+        android:name="com.sofraBayti.ui.fragments.common.orders.one.ShowOneOrderFragment"
+        android:label="fragment_show_one_order"
+        tools:layout="@layout/fragment_show_one_order" />
+</navigation>

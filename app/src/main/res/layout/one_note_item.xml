@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <View
+        android:id="@+id/reply_start_view"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:visibility="gone" />
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/comment_user_image"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_toEndOf="@id/reply_start_view"
+        android:elevation="4dp"
+        app:civ_border_color="@color/white"
+        app:civ_border_width="2dp"
+        tools:src="@drawable/avatar_img" />
+
+    <LinearLayout
+        android:id="@+id/comment_layout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="24dp"
+        android:layout_toEndOf="@id/comment_user_image"
+        android:background="@drawable/background_other_message"
+        android:backgroundTint="@color/white"
+        android:minWidth="200dp"
+        android:orientation="vertical"
+        android:paddingVertical="6dp"
+        android:paddingHorizontal="8dp">
+
+        <TextView
+            android:id="@+id/user_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#000"
+            android:textStyle="bold"
+            tools:text="@tools:sample/full_names" />
+
+        <TextView
+            android:id="@+id/comment_body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:linksClickable="true"
+            android:textColor="#000"
+            android:textSize="16sp"
+            tools:maxLines="1"
+            tools:text="@tools:sample/lorem/random" />
+
+    </LinearLayout>
+
+
+
+</RelativeLayout>
