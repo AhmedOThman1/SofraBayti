@@ -28,6 +28,7 @@ public class MenuItem {
     public Integer quantity;
 
     public Integer pos;
+    public int score = 0;
 
     public MenuItem() {
         photos = new ArrayList<>();

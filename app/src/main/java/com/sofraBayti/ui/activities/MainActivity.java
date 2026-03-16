@@ -68,6 +68,10 @@ import java.util.Locale;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
 public class MainActivity extends AppCompatActivity {
 
 
@@ -292,6 +296,7 @@ public class MainActivity extends AppCompatActivity {
                     menuItem.chefId,
                     menuItem.chefName,
                     menuItem.name,
+                    menuItem.category,
                     menuItem.discountPercent,
                     menuItem.price,
                     menuItem.quantity,
@@ -392,27 +397,6 @@ public class MainActivity extends AppCompatActivity {
 
         chip.setLayoutParams(params);
         chips.addView(chip);
-    }
-
-    public static void sendNotificationWithToken(String token, String title, String message) {
-//        FCM_ApiClient.getINSTANCE()
-//                .pushNotification(new PushNotification(new PushNotification.NotificationData(
-//                        title, message
-//                ), token)).enqueue(new Callback<JsonObject>() {
-//                    @Override
-//                    public void onResponse(@NonNull Call<JsonObject> call, @NonNull Response<JsonObject> response) {
-//                        if (response.isSuccessful()) {
-//                            Log.w("Success", "" + response.body() + "\n\n" + response.message());
-//                        } else {
-//                            Log.w("Not Success", "" + response.message() + " , " + response.errorBody().toString() + " , " + response.body());
-//                        }
-//                    }
-//
-//                    @Override
-//                    public void onFailure(@NonNull Call<JsonObject> call, @NonNull Throwable t) {
-//                        Log.w("Error", "" + t.getMessage());
-//                    }
-//                });
     }
 
 

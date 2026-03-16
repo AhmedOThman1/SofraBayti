@@ -62,7 +62,7 @@ public class ClientMainFragment extends Fragment {
             if (item.getItemId() == R.id.nav_home) {
                 if (currentFragmentId != R.id.clientHomeFragment)
                     Navigation.findNavController(requireActivity(), R.id.nav_client_host_fragment).navigate(R.id.clientHomeFragment);
-            } else  if (item.getItemId() == R.id.nav_orders) {
+            } else if (item.getItemId() == R.id.nav_orders) {
                 if (currentFragmentId != R.id.showOrdersFragment)
                     Navigation.findNavController(requireActivity(), R.id.nav_client_host_fragment).navigate(R.id.showOrdersFragment);
             } else if (item.getItemId() == R.id.nav_cart) {
@@ -89,22 +89,29 @@ public class ClientMainFragment extends Fragment {
             return false;
         });
 
+        Log.w("Tag", "getUserToken");
         getUserToken();
+        Log.w("Tag", "AfterGetUserToken");
 
         return binding.getRoot();
     }
 
 
     private void getUserToken() {
+        Log.w("Tag", "getUserToken#1");
         FirebaseMessaging.getInstance().getToken()
                 .addOnCompleteListener(task -> {
                     if (!task.isSuccessful()) {
-                        Log.w("TAG", "Fetching FCM registration token failed", task.getException());
+                        Log.w("Tag", "Fetching FCM registration token failed", task.getException());
                         return;
                     }
                     // Get new FCM registration token
                     String token = task.getResult();
+                    Log.w("Tag", token + "");
                     currentClientRef.child("token").setValue(token);
-                });
+                })
+                .addOnFailureListener(e -> Log.w("Tag", "Fetching FCM registration token failed", e))
+                .addOnCanceledListener(() -> Log.w("Tag", "Fetching FCM registration token canceled"));
+        Log.w("Tag", "getUserToken#2");
     }
 }

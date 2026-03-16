@@ -39,6 +39,7 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.gson.Gson;
+import com.sofraBayti.NewFCM.NotificationSender;
 import com.sofraBayti.R;
 import com.sofraBayti.databinding.DialogUserEditCreditCardBinding;
 import com.sofraBayti.databinding.OneOrderItemBinding;
@@ -337,6 +338,7 @@ public class OrderAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
                             menuItem.chefId,
                             menuItem.chefName,
                             menuItem.name,
+                            menuItem.category,
                             menuItem.discountPercent,
                             menuItem.price,
                             cartItem.quantity,
@@ -392,7 +394,9 @@ public class OrderAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
                     ordersRef.child(order.id).setValue(order);
 
                     //TO DO Notify
-                    MainActivity.sendNotificationWithToken(order.chef.token,
+                NotificationSender.sendNotification(
+                        context,
+                        order.chef.token,
                             order.client.name + "",
                             stringBuilder.toString());
 

@@ -147,4 +147,11 @@
     <string name="discount_percentage">Discount Percentage</string>
     <string name="add_discount">Add Discount</string>
     <string name="discount">Discount</string>
+    <string name="most_ordered_item">Most ordered item</string>
+    <string name="ai_insights">✨ AI Insights</string>
+    <string name="statistics">📊 Statistics</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="best_selling_category">Best selling category</string>
+    <string name="average_order_value">Average order value</string>
+    <string name="peak_time">Peak time</string>
 </resources>

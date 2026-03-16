@@ -2,6 +2,7 @@ package com.sofraBayti.ui.fragments.chef.payment;
 
 import static android.graphics.Color.BLACK;
 import static com.sofraBayti.ui.activities.MainActivity.formatPrice;
+import static com.sofraBayti.ui.activities.MainActivity.showMenuItemBottomSheet;
 
 import android.annotation.SuppressLint;
 import android.graphics.Color;
@@ -50,8 +51,12 @@ import com.sofraBayti.R;
 import com.sofraBayti.adapters.PaymentAdapter;
 import com.sofraBayti.databinding.FragmentChefPaymentBinding;
 import com.sofraBayti.pojo.Chef;
+import com.sofraBayti.pojo.ChefInsights;
 import com.sofraBayti.pojo.Client;
+import com.sofraBayti.pojo.MenuItem;
+import com.sofraBayti.pojo.Order;
 import com.sofraBayti.pojo.Payment;
+import com.sofraBayti.ui.fragments.chef.insights.ChefInsightEngine;
 import com.sofraBayti.ui.fragments.chef.main.ChefMainFragment;
 
 import java.text.DecimalFormat;
@@ -62,6 +67,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
@@ -70,7 +76,7 @@ public class ChefPaymentStatisticsFragment extends Fragment {
 
     FirebaseUser firebaseUser;
     FirebaseDatabase database;
-    DatabaseReference paymentsRef, clientsRef, chefsRef;
+    DatabaseReference paymentsRef, clientsRef, ordersRef, chefsRef, menuItemsRef;
 
     ArrayList<Payment> payments = new ArrayList<>();
     ArrayList<Payment> tempPayments = new ArrayList<>();
@@ -87,7 +93,7 @@ public class ChefPaymentStatisticsFragment extends Fragment {
 
         binding = FragmentChefPaymentBinding.inflate(inflater, container, false);
 
-        ChefMainFragment.mainToolbar.setTitle(getString(R.string.payment));
+        ChefMainFragment.mainToolbar.setTitle(getString(R.string.dashboard));
         ChefMainFragment.bottomNavigation.setSelectedItemId(R.id.nav_payment);
 
         firebaseUser = FirebaseAuth.getInstance().getCurrentUser();
@@ -95,6 +101,13 @@ public class ChefPaymentStatisticsFragment extends Fragment {
         paymentsRef = database.getReference("Payments");
         clientsRef = database.getReference("Clients");
         chefsRef = database.getReference("Chefs").child(firebaseUser.getUid());
+        ordersRef = database.getReference("Orders");
+        menuItemsRef = database.getReference("MenuItems").child(firebaseUser.getUid());
+
+        binding.mostItemCard.setOnClickListener(v -> {
+            if (mostOrderedItem != null)
+                showMenuItemBottomSheet(requireContext(), mostOrderedItem);
+        });
 
         paymentAdapter = new PaymentAdapter(requireContext());
         paymentAdapter.setModels(payments);
@@ -178,6 +191,29 @@ public class ChefPaymentStatisticsFragment extends Fragment {
                     assert item != null;
                     clientItemMap.put(item.id, item);
                 }
+                getMenuItems();
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+
+            }
+        });
+    }
+
+    Map<String, MenuItem> menuItemMap;
+
+    private void getMenuItems() {
+        // Read from the database
+        menuItemsRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                menuItemMap = new HashMap<>();
+                for (DataSnapshot dataSnapshot : snapshot.getChildren()) {
+                    MenuItem item = dataSnapshot.getValue(MenuItem.class);
+                    assert item != null;
+                    menuItemMap.put(item.id, item);
+                }
                 getChef();
             }
 
@@ -199,6 +235,7 @@ public class ChefPaymentStatisticsFragment extends Fragment {
                 chef = snapshot.getValue(Chef.class);
                 assert chef != null;
                 getPayments();
+                getOrders();
             }
 
             @Override
@@ -206,6 +243,46 @@ public class ChefPaymentStatisticsFragment extends Fragment {
 
             }
         });
+    }
+
+    private void getOrders() {
+        // Read from the database
+        ordersRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                List<Order> orders = new ArrayList<>();
+                for (DataSnapshot dataSnapshot : snapshot.getChildren()) {
+                    Order order = dataSnapshot.getValue(Order.class);
+                    if (order != null && order.chefId.equals(firebaseUser.getUid())) {
+                        orders.add(order);
+                    }
+                }
+
+                ChefInsights insights = ChefInsightEngine.generateInsights(orders);
+
+                displayInsights(insights);
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+
+            }
+        });
+    }
+
+    MenuItem mostOrderedItem;
+
+    private void displayInsights(ChefInsights insights) {
+
+        mostOrderedItem = menuItemMap.get(insights.mostOrderedItemId);
+        binding.mostItemName.setText(mostOrderedItem.name);
+        binding.bestCategory.setText(insights.bestCategory);
+
+        binding.avgOrder.setText(
+                formatPrice(insights.averageOrderValue)
+        );
+
+        binding.peakTime.setText(insights.peakTime);
     }
 
     double totalIncome = 0, thisMonthIncome = 0;

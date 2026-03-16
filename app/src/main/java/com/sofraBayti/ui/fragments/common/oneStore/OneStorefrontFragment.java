@@ -4,7 +4,6 @@ import static android.view.View.GONE;
 import static android.view.View.VISIBLE;
 import static com.sofraBayti.ui.activities.MainActivity.addChip;
 import static com.sofraBayti.ui.activities.MainActivity.previewImage;
-import static com.sofraBayti.ui.activities.MainActivity.sendNotificationWithToken;
 import static com.sofraBayti.ui.fragments.LauncherFragment.type;
 
 import android.annotation.SuppressLint;
@@ -57,6 +56,7 @@ import com.mapbox.mapboxsdk.camera.CameraUpdateFactory;
 import com.mapbox.mapboxsdk.geometry.LatLng;
 import com.mapbox.mapboxsdk.maps.MapboxMap;
 import com.mapbox.mapboxsdk.maps.Style;
+import com.sofraBayti.NewFCM.NotificationSender;
 import com.sofraBayti.R;
 import com.sofraBayti.adapters.GalleryAdapter;
 import com.sofraBayti.adapters.ReviewAdapter;
@@ -465,7 +465,9 @@ public class OneStorefrontFragment extends Fragment {
                 evaluationsRef.child(newReviewItem.id).setValue(newReviewItem);
                 reviewItems.add(newReviewItem);
 
-                sendNotificationWithToken(currentChef.token,
+                NotificationSender.sendNotification(
+                        requireContext(),
+                        currentChef.token,
                         firebaseUser.getDisplayName() + " Evaluates you!",
                         newReviewItem.reviewBody
                 );

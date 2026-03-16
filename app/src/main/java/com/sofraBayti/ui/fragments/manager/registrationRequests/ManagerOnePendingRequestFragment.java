@@ -16,6 +16,7 @@ import androidx.navigation.Navigation;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
+import com.sofraBayti.NewFCM.NotificationSender;
 import com.sofraBayti.R;
 import com.sofraBayti.databinding.FragmentManagerOnePendingRequestBinding;
 import com.sofraBayti.pojo.Chef;
@@ -106,7 +107,9 @@ public class ManagerOnePendingRequestFragment extends Fragment {
             Navigation.findNavController(requireActivity(), R.id.nav_manager_host_fragment)
                     .popBackStack();
 
-            MainActivity.sendNotificationWithToken(chef.token,
+            NotificationSender.sendNotification(
+                    requireContext(),
+                    chef.token,
                     "Welcome to the app!",
                     "Your registration request has been accepted!"
             );
@@ -119,7 +122,9 @@ public class ManagerOnePendingRequestFragment extends Fragment {
             Navigation.findNavController(requireActivity(), R.id.nav_manager_host_fragment)
                     .popBackStack();
 
-            MainActivity.sendNotificationWithToken(chef.token,
+            NotificationSender.sendNotification(
+                    requireContext(),
+                    chef.token,
                     "We are Sorry you can't join the app!",
                     "Your registration request has been declined!"
             );

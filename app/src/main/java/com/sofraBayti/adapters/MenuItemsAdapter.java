@@ -9,6 +9,7 @@ import static com.sofraBayti.ui.fragments.LauncherFragment.type;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.content.res.Resources;
 import android.graphics.Paint;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -38,6 +39,7 @@ public class MenuItemsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
     private Context context;
     private List<MenuItem> models = new ArrayList<>();
     private boolean showChefName = false;
+    private int widthPercentage =0;
 
     private static final int TYPE_ADD = 0;
     private static final int TYPE_ITEM = 1;
@@ -49,6 +51,10 @@ public class MenuItemsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
     public void setModels(ArrayList<MenuItem> list) {
         models = list;
         notifyDataSetChanged();
+    }
+
+    public void setWidthPercentage(int widthPercentage) {
+        this.widthPercentage = widthPercentage;
     }
 
     public void setShowChefName(boolean show) {
@@ -84,7 +90,11 @@ public class MenuItemsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
         OneMenuItemItemBinding binding =
                 OneMenuItemItemBinding.inflate(inflater, parent, false);
-
+        if (widthPercentage>0) {
+            ViewGroup.LayoutParams params = binding.getRoot().getLayoutParams();
+            params.width = (int) (Resources.getSystem().getDisplayMetrics().widthPixels * 0.65);
+            binding.getRoot().setLayoutParams(params);
+        }
         return new ItemHolder(binding);
     }
 
@@ -163,6 +173,7 @@ public class MenuItemsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                     item.chefId,
                     item.chefName,
                     item.name,
+                    item.category,
                     item.discountPercent,
                     item.price,
                     item.quantity,

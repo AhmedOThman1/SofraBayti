@@ -80,17 +80,6 @@ public class ClientShowFavoritesFragment extends Fragment {
         menuItemsAdapter.setShowChefName(true);
         binding.dishesGrid.setAdapter(menuItemsAdapter);
         binding.dishesGrid.setLayoutManager(new GridLayoutManager(requireContext(), 2));
-//        binding.dishesGrid.addOnItemTouchListener(new RecyclerViewTouchListener(requireContext(), binding.dishesGrid, new RecyclerViewTouchListener.RecyclerViewClickListener() {
-//            @Override
-//            public void onClick(View view, int position) {
-//                //TODO show one menu item bottom sheet
-//            }
-//
-//            @Override
-//            public void onLongClick(View view, int position) {
-//
-//            }
-//        }));
 
         binding.search.addTextChangedListener(new TextWatcher() {
             @Override

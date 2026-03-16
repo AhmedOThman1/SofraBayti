@@ -32,6 +32,7 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
+import com.sofraBayti.NewFCM.NotificationSender;
 import com.sofraBayti.R;
 import com.sofraBayti.databinding.FragmentChefSignUpBinding;
 import com.sofraBayti.pojo.Chef;
@@ -265,7 +266,9 @@ public class ChefSignUpFragment extends Fragment {
 
 
         for (String token : managerTokens)
-            MainActivity.sendNotificationWithToken(token,
+            NotificationSender.sendNotification(
+                    requireContext(),
+                    token,
                     "Registration request",
                     "" + chef.name +
                             " sent a registration request to join the app.");

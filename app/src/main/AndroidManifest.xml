@@ -41,6 +41,14 @@
             </intent-filter>
         </activity>
 
+        <service
+            android:name=".NewFCM.MyFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
 
         <service android:name="com.google.android.gms.metadata.ModuleDependencies"
             android:enabled="false"
@@ -50,16 +58,6 @@
                 <action android:name="com.google.android.gms.metadata.MODULE_DEPENDENCIES" />
             </intent-filter>
             <meta-data android:name="photopicker_activity:0:required" android:value="" />
-        </service>
-
-        <service
-            android:name=".FCM.FirebaseMessagingService"
-            android:exported="false"
-            android:permission="com.google.android.c2dm.permission.RECEIVE">
-            <intent-filter>
-                <action android:name="com.google.firebase.MESSAGING_EVENT" />
-                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
-            </intent-filter>
         </service>
 
         <meta-data

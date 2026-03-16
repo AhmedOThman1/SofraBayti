@@ -15,6 +15,7 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.ContextThemeWrapper;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -82,6 +83,11 @@ public class ClientHomeFragment extends Fragment {
     MenuItemsAdapter menuItemsAdapter;
 
 
+    ArrayList<MenuItem> recommendationItems = new ArrayList<>();
+    ArrayList<MenuItem> tempRecommendationItems = new ArrayList<>();
+    MenuItemsAdapter recommendationItemsAdapter;
+
+
     ArrayList<Order> orders = new ArrayList<>();
     ArrayList<Order> tempOrders = new ArrayList<>();
     OrderAdapter ordersAdapter;
@@ -128,6 +134,14 @@ public class ClientHomeFragment extends Fragment {
         binding.dishesGrid.setLayoutManager(new GridLayoutManager(requireContext(), 2));
 
 
+        recommendationItemsAdapter = new MenuItemsAdapter(requireContext());
+        recommendationItemsAdapter.setModels(recommendationItems);
+        recommendationItemsAdapter.setShowChefName(true);
+        recommendationItemsAdapter.setWidthPercentage(50);
+        binding.recommendationsRecycler.setAdapter(recommendationItemsAdapter);
+        binding.recommendationsRecycler.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
+
+
         ordersAdapter = new OrderAdapter(requireContext());
         ordersAdapter.setModels(orders);
         binding.historyRecycler.setAdapter(ordersAdapter);
@@ -155,8 +169,8 @@ public class ClientHomeFragment extends Fragment {
 
         checkTime();
         getClient();
-        //todo Ai Recommendation
-        //todo History items
+        //to do Ai Recommendation
+        //to do History items
 
         return binding.getRoot();
     }
@@ -301,10 +315,9 @@ public class ClientHomeFragment extends Fragment {
 
                 chefsAdapter.setModels(tempChefs);
                 chefsAdapter.notifyDataSetChanged();
-                binding.chefsLayout.setVisibility(chefs.isEmpty()?GONE:VISIBLE);
+                binding.chefsLayout.setVisibility(chefs.isEmpty() ? GONE : VISIBLE);
 
                 getMenuItems();
-                getOrders();
             }
 
             @Override
@@ -342,7 +355,8 @@ public class ClientHomeFragment extends Fragment {
                 tempMenuItems.addAll(menuItems);
                 menuItemsAdapter.setModels(tempMenuItems);
                 menuItemsAdapter.notifyDataSetChanged();
-                binding.dishesLayout.setVisibility(menuItems.isEmpty()?GONE:VISIBLE);
+                binding.dishesLayout.setVisibility(menuItems.isEmpty() ? GONE : VISIBLE);
+                getOrders();
             }
 
             @Override
@@ -351,6 +365,8 @@ public class ClientHomeFragment extends Fragment {
             }
         });
     }
+
+    List<Order> userOrders = new ArrayList<>();
 
     private void getOrders() {
         // Read from the database
@@ -361,7 +377,6 @@ public class ClientHomeFragment extends Fragment {
                 if (!isAdded()) return;
                 orders = new ArrayList<>();
                 tempOrders = new ArrayList<>();
-                int num = 0;
                 for (DataSnapshot dataSnapshot : snapshot.getChildren()) {
                     Order order = dataSnapshot.getValue(Order.class);
                     assert order != null;
@@ -369,14 +384,17 @@ public class ClientHomeFragment extends Fragment {
                         continue;
                     order.chef = chefMap.get(order.chefId);
                     order.client = client;
+                    userOrders.add(order);
                     if (order.status == Order.OrderStatus.Completed)
                         orders.add(order);
                 }
                 tempOrders.addAll(orders);
-                binding.historyLayout.setVisibility(orders.isEmpty()?GONE:VISIBLE);
+                binding.historyLayout.setVisibility(orders.isEmpty() ? GONE : VISIBLE);
 
                 ordersAdapter.setModels(tempOrders);
                 ordersAdapter.notifyDataSetChanged();
+
+                getAIRecommendations();
             }
 
             @Override
@@ -386,6 +404,21 @@ public class ClientHomeFragment extends Fragment {
         });
     }
 
+
+    void getAIRecommendations() {
+        recommendationItems =
+                AIRecommendationEngine.generateRecommendations(
+                        userOrders,
+                        menuItems,
+                        favIds
+                );
+        tempRecommendationItems = new ArrayList<>(recommendationItems);
+        binding.recommendedLayout.setVisibility(recommendationItems.isEmpty() ? GONE : VISIBLE);
+        recommendationItemsAdapter.setModels(tempRecommendationItems);
+        recommendationItemsAdapter.notifyDataSetChanged();
+
+        Log.w("Recon",""+recommendationItems.size());
+    }
 
     float rangeMinPrice = 0;
     float rangeMaxPrice = 0;
@@ -481,10 +514,14 @@ public class ClientHomeFragment extends Fragment {
         ArrayList<MenuItem> tempMenu = new ArrayList<>();
         tempMenuItems = new ArrayList<>();
         tempChefs = new ArrayList<>();
+        ArrayList<MenuItem>   tempRecommendation =new ArrayList<>();
+        tempOrders = new ArrayList<>();
 
         if (query.isEmpty()) {
             temp.addAll(chefs);
             tempMenu.addAll(menuItems);
+            tempRecommendation.addAll(recommendationItems);
+            tempOrders.addAll(orders);
         } else {
             for (int i = 0; i < chefs.size(); i++) {
                 if (chefs.get(i).name.toLowerCase().contains(query) ||
@@ -502,6 +539,21 @@ public class ClientHomeFragment extends Fragment {
                         menuItems.get(i).ingredients.toLowerCase().contains(query) ||
                         menuItems.get(i).description.toLowerCase().contains(query))
                     tempMenu.add(menuItems.get(i));
+            }
+            for (int i = 0; i < orders.size(); i++) {
+                if (orders.get(i).client.name.toLowerCase().contains(query) ||
+                        orders.get(i).client.phone.toLowerCase().contains(query) ||
+                        orders.get(i).items.values().stream().map((a) -> a.name.toLowerCase()).collect(Collectors.toList()).contains(query))
+                    tempOrders.add(orders.get(i));
+            }
+            for (int i = 0; i < recommendationItems.size(); i++) {
+                if (recommendationItems.get(i).chefName.toLowerCase().contains(query) ||
+                        recommendationItems.get(i).name.toLowerCase().contains(query) ||
+                        recommendationItems.get(i).category.toLowerCase().contains(query) ||
+                        recommendationItems.get(i).cuisine.toLowerCase().contains(query) ||
+                        recommendationItems.get(i).ingredients.toLowerCase().contains(query) ||
+                        recommendationItems.get(i).description.toLowerCase().contains(query))
+                    tempRecommendation.add(recommendationItems.get(i));
             }
         }
 
@@ -521,11 +573,29 @@ public class ClientHomeFragment extends Fragment {
                 tempMenuItems.add(tempMenu.get(i));
         }
 
+
+        for (int i = 0; i < tempRecommendation.size(); i++) {
+            if (
+                    (selectedCategories.isEmpty() || selectedCategories.contains(tempRecommendation.get(i).category)) &&
+                            (selectedCuisines.isEmpty() || selectedCuisines.contains(tempRecommendation.get(i).cuisine)) &&
+                            (selectedAllergens.isEmpty() || !Collections.disjoint(selectedAllergens, tempRecommendation.get(i).allergens)) &&
+                            (rangeMinPrice == 0 || tempRecommendation.get(i).price >= rangeMinPrice) &&
+                            (rangeMaxPrice == ((float) maxPrice) || tempRecommendation.get(i).price <= rangeMaxPrice)
+            )
+                tempRecommendationItems.add(tempRecommendation.get(i));
+        }
+
         chefsAdapter.setModels(tempChefs);
         chefsAdapter.notifyDataSetChanged();
 
         menuItemsAdapter.setModels(tempMenuItems);
         menuItemsAdapter.notifyDataSetChanged();
+
+        recommendationItemsAdapter.setModels(tempRecommendationItems);
+        recommendationItemsAdapter.notifyDataSetChanged();
+
+        ordersAdapter.setModels(tempOrders);
+        ordersAdapter.notifyDataSetChanged();
     }
 
     private void addChips(ChipGroup group, List<String> items) {

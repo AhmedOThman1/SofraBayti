@@ -32,6 +32,7 @@ import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
+import com.sofraBayti.NewFCM.NotificationSender;
 import com.sofraBayti.R;
 import com.sofraBayti.adapters.CartAdapter;
 import com.sofraBayti.databinding.DialogUserEditCreditCardBinding;
@@ -417,7 +418,9 @@ public class ClientCartFragment extends Fragment {
                     ordersRef.child(order.id).setValue(order);
 
                     //TO DO Notify
-                    MainActivity.sendNotificationWithToken(Objects.requireNonNull(userItemMap.get(chefId)).token,
+                    NotificationSender.sendNotification(
+                            requireContext(),
+                            Objects.requireNonNull(userItemMap.get(chefId)).token,
                             currentUserItem.name + "",
                             stringBuilder.toString());
                 }
