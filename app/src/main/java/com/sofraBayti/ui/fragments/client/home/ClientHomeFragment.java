@@ -558,7 +558,7 @@ public class ClientHomeFragment extends Fragment {
         }
 
         for (int i = 0; i < temp.size(); i++) {
-            if (temp.get(i).storefront.serviceType.toLowerCase().contains(serviceType.toLowerCase()))
+            if (temp.get(i).storefront.serviceType!=null&&serviceType!=null&&temp.get(i).storefront.serviceType.toLowerCase().contains(serviceType.toLowerCase()))
                 tempChefs.add(temp.get(i));
         }
 
