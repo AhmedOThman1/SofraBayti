@@ -275,7 +275,10 @@ public class ChefPaymentStatisticsFragment extends Fragment {
     private void displayInsights(ChefInsights insights) {
 
         mostOrderedItem = menuItemMap.get(insights.mostOrderedItemId);
-        binding.mostItemName.setText(mostOrderedItem.name);
+        if (mostOrderedItem != null)
+            binding.mostItemName.setText(mostOrderedItem.name);
+        else
+            binding.mostItemName.setText("No Item yet");
         binding.bestCategory.setText(insights.bestCategory);
 
         binding.avgOrder.setText(
