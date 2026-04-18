@@ -36,6 +36,8 @@ import com.sofraBayti.ui.fragments.chef.main.ChefMainFragment;
 import com.sofraBayti.ui.fragments.client.main.ClientMainFragment;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -45,7 +47,7 @@ public class ShowOrdersTabFragment extends Fragment {
     FragmentShowOrdersTabBinding binding;
     FirebaseUser firebaseUser;
     FirebaseDatabase database;
-    DatabaseReference clientsRef, chefsRef, ordersRef, menuItemsRef,managerPercentageRef;
+    DatabaseReference clientsRef, chefsRef, ordersRef, menuItemsRef, managerPercentageRef;
     ArrayList<Order> orders = new ArrayList<>();
     ArrayList<Order> tempOrders = new ArrayList<>();
     OrderAdapter ordersAdapter;
@@ -255,6 +257,7 @@ public class ShowOrdersTabFragment extends Fragment {
                             orders.add(order);
                     }
                 }
+                orders.sort(Comparator.comparingLong((Order order) -> order.createdAt).reversed());
                 tempOrders.addAll(orders);
                 binding.emptyStates.setVisibility(tempOrders.isEmpty() ? View.VISIBLE : View.GONE);
                 binding.search.setVisibility(tempOrders.isEmpty() ? View.GONE : View.VISIBLE);

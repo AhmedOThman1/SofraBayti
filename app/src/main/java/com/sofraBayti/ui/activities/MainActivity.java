@@ -402,10 +402,10 @@ public class MainActivity extends AppCompatActivity {
 
     public static String formatPrice(Double price) {
         if (price == null)
-            return "$null";
+            return "null KWD";
 //        if (price.intValue() == price)
 //            return "$" + new DecimalFormat("###,###").format(price.intValue());
-        return ("$" + new DecimalFormat("###,###.##").format(price));
+        return ( new DecimalFormat("###,###.##").format(price)+" KD");
     }
 
     public static   double getDiscountedPrice(double price, double discountPercent) {

@@ -8,7 +8,7 @@ public class Order {
     public String chefId;
     public String paymentId;
     public OrderStatus status;       // Pending, Preparing, Ready, Completed, Cancelled
-    public long createdAt;
+    public Long createdAt;
     public Map<String, CartItem> items;
     public double totalPrice;
 

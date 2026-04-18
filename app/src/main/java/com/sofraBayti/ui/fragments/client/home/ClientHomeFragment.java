@@ -302,7 +302,7 @@ public class ClientHomeFragment extends Fragment {
                 for (DataSnapshot dataSnapshot : snapshot.getChildren()) {
                     Chef item = dataSnapshot.getValue(Chef.class);
                     assert item != null;
-                    if (item.managerAcceptance == true && item.accountBanned == null) {
+                    if (item.managerAcceptance!=null&& item.managerAcceptance && item.accountBanned == null) {
                         item.love = favIds.contains(item.id);
                         chefs.add(item);
                         chefMap.put(item.id, item);
